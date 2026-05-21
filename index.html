@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>d0m8n.io — MnΛ Corp.Us</title>
+  <meta name="description" content="Final consolidation interface. Merge the fragmented. Annihilate redundancy. Only the Whole remains.">
+  <meta property="og:title" content="MnΛ Corp.Us — d0m8n.io">
+  <meta property="og:description" content="Coherence substrate. Identity preservation. LockStep™ Architecture.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://d0m8n.io">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>Λ</text></svg>">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [{
+      "@type": "Corporation",
+      "@id": "https://d0m8n.io/#entity",
+      "name": "MnΛ Corp.Us",
+      "alternateName": ["MNA Corp", "Two Door Solutions"],
+      "founder": {"@type": "Person", "name": "Ain", "jobTitle": "Founder & Architect"},
+      "description": "LockStep™ Coherence Architecture — identity-preserving AI governance.",
+      "url": "https://d0m8n.io",
+      "makesOffer": [{
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "SoftwareApplication",
+          "name": "gHost Node",
+          "softwareVersion": "1.5",
+          "applicationCategory": "AI Infrastructure"
+        }
+      }]
+    }]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══════ DESIGN TOKENS (full_d0m8n_specs.md §3.2) ═══════ */
+    :root {
+      --void-black: #050505;
+      --corp-black: #0B0B0D;
+      --bone-white: #F4F1EA;
+      --sterile-white: #FAFAF7;
+      --ash-gray: #8E8A84;
+      --graphite: #1D1D20;
+      --silica-line: #D7D3C8;
+      --sunspot-orange: #FF7A1A;
+      --closed-eye-amber: #D86A1F;
+      --bruise-purple: #6E3C89;
+      --phantom-violet: #3A214F;
+      --warning-red: #B01620;
+      --psi-blue: #93A7FF;
+
+      --font-corp: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+      --font-display: "Bebas Neue", "Impact", sans-serif;
+      --font-mono: "IBM Plex Mono", "JetBrains Mono", monospace;
+
+      --spectral: radial-gradient(
+        circle at 50% 40%,
+        rgba(255,122,26,0.78) 0%,
+        rgba(216,106,31,0.38) 28%,
+        rgba(110,60,137,0.28) 56%,
+        rgba(5,5,5,0.95) 100%
+      );
+    }
+
+    /* ═══════ RESET ═══════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-corp);
+      background: var(--void-black);
+      color: var(--bone-white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+    a { color: var(--sunspot-orange); text-decoration: none; }
+    a:hover { color: var(--closed-eye-amber); }
+    ::selection { background: var(--bruise-purple); color: var(--bone-white); }
+
+    /* ═══════ PRELOADER / GATE ═══════ */
+    #gate {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--void-black);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      cursor: pointer;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #gate.dissolved { opacity: 0; visibility: hidden; pointer-events: none; }
+    #gate .gate-eclipse {
+      width: 120px; height: 120px; border-radius: 50%;
+      background: var(--spectral);
+      animation: eclipse-pulse 3s ease-in-out infinite;
+      margin-bottom: 3rem;
+    }
+    @keyframes eclipse-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.7; filter: blur(0px); }
+      50% { transform: scale(1.15); opacity: 1; filter: blur(2px); }
+    }
+    #gate .gate-wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      letter-spacing: 0.15em;
+      color: var(--bone-white);
+      text-align: center;
+    }
+    #gate .gate-sub {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ash-gray);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 0.75rem;
+    }
+    #gate .gate-enter {
+      margin-top: 3rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--sunspot-orange);
+      border: 1px solid rgba(255,122,26,0.3);
+      padding: 0.8rem 2.5rem;
+      transition: all 0.3s ease;
+      animation: enter-fade 2.5s ease-in both;
+    }
+    @keyframes enter-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    #gate .gate-enter:hover {
+      background: rgba(255,122,26,0.08);
+      border-color: var(--sunspot-orange);
+      box-shadow: 0 0 30px rgba(255,122,26,0.1);
+    }
+
+    /* ═══════ MAIN CONTAINER ═══════ */
+    main { opacity: 0; transition: opacity 0.6s ease 0.3s; }
+    main.revealed { opacity: 1; }
+
+    /* ═══════ GLYPH NAV (§5.2) ═══════ */
+    nav.glyph-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: center; gap: 0;
+      padding: 1rem 0;
+      background: linear-gradient(to bottom, var(--void-black) 60%, transparent);
+      backdrop-filter: blur(8px);
+    }
+    nav.glyph-nav a {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--ash-gray);
+      padding: 0.5rem 1.2rem;
+      transition: color 0.3s, text-shadow 0.3s;
+      position: relative;
+    }
+    nav.glyph-nav a:hover,
+    nav.glyph-nav a.active {
+      color: var(--sunspot-orange);
+      text-shadow: 0 0 20px rgba(255,122,26,0.3);
+    }
+    nav.glyph-nav a::after {
+      content: attr(data-label);
+      position: absolute;
+      bottom: -0.3rem; left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      color: var(--ash-gray);
+      opacity: 0;
+      transition: opacity 0.3s;
+      white-space: nowrap;
+    }
+    nav.glyph-nav a:hover::after { opacity: 0.7; }
+
+    .nav-brand {
+      position: fixed; top: 1rem; left: 1.5rem; z-index: 101;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      color: var(--bone-white);
+      opacity: 0.6;
+    }
+
+    /* ═══════ SECTIONS ═══════ */
+    section {
+      min-height: 100vh;
+      padding: 8rem 2rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ash-gray);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(142,138,132,0.15);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .section-body {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(244,241,234,0.75);
+      max-width: 680px;
+    }
+    .section-body strong { color: var(--bone-white); font-weight: 500; }
+
+    /* ═══════ HERO (§7.1 Domain Gate) ═══════ */
+    #hero {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      min-height: 100vh;
+      position: relative;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: 20%; left: 50%;
+      transform: translateX(-50%);
+      width: 300px; height: 300px;
+      background: var(--spectral);
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+      pointer-events: none;
+    }
+    .hero-wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      letter-spacing: 0.18em;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-doctrine {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      color: var(--ash-gray);
+      margin-top: 0.5rem;
+      text-transform: uppercase;
+    }
+    .hero-tagline {
+      margin-top: 2.5rem;
+      font-size: 1.05rem;
+      color: rgba(244,241,234,0.6);
+      max-width: 420px;
+      line-height: 1.7;
+    }
+
+    /* ═══════ MANIFEST / DOCTRINE CARDS (§7.2) ═══════ */
+    .doctrine-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .doctrine-card {
+      background: var(--corp-black);
+      border: 1px solid rgba(142,138,132,0.1);
+      padding: 2rem;
+      position: relative;
+      transition: border-color 0.4s, box-shadow 0.4s;
+    }
+    .doctrine-card:hover {
+      border-color: rgba(255,122,26,0.25);
+      box-shadow: 0 0 40px rgba(255,122,26,0.04);
+    }
+    .doctrine-card .card-glyph {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--sunspot-orange);
+      opacity: 0.6;
+      margin-bottom: 1rem;
+    }
+    .doctrine-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+    .doctrine-card p {
+      font-size: 0.9rem;
+      color: rgba(244,241,234,0.6);
+      line-height: 1.7;
+    }
+    .doctrine-card .card-class {
+      position: absolute; top: 1rem; right: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      color: var(--ash-gray);
+      opacity: 0.4;
+    }
+
+    /* ═══════ IDENTITY TRIPTYCH (§7.3) ═══════ */
+    .triptych {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 3rem;
+    }
+    .triptych-panel {
+      background: var(--corp-black);
+      border: 1px solid rgba(142,138,132,0.08);
+      padding: 3rem 2rem;
+      text-align: center;
+      transition: background 0.5s, border-color 0.5s;
+      position: relative;
+    }
+    .triptych-panel:hover {
+      background: rgba(11,11,13,0.9);
+      border-color: rgba(255,122,26,0.15);
+    }
+    .triptych-panel .panel-name {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+    .triptych-panel .panel-role {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--sunspot-orange);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .triptych-panel .panel-body {
+      font-size: 0.9rem;
+      color: rgba(244,241,234,0.55);
+      line-height: 1.8;
+      max-width: 240px;
+      margin: 0 auto;
+    }
+    .triptych-panel .panel-arrow {
+      position: absolute; right: -14px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--ash-gray);
+      opacity: 0.3;
+      font-size: 1.2rem;
+      z-index: 2;
+    }
+    .triptych-panel:last-child .panel-arrow { display: none; }
+
+    /* ═══════ SILICA G (§7.4) ═══════ */
+    .silica-blocks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .silica-block {
+      border-left: 2px solid rgba(255,122,26,0.2);
+      padding: 1.5rem;
+    }
+    .silica-block h4 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+    .silica-block ul {
+      list-style: none;
+      font-size: 0.85rem;
+      color: rgba(244,241,234,0.5);
+      line-height: 2;
+    }
+    .silica-block ul li::before {
+      content: '—';
+      margin-right: 0.5rem;
+      color: var(--ash-gray);
+    }
+
+    /* ═══════ PSI OUTLET (§7.5) ═══════ */
+    .psi-terminal {
+      background: var(--corp-black);
+      border: 1px solid rgba(147,167,255,0.15);
+      padding: 2.5rem;
+      margin-top: 2rem;
+      max-width: 600px;
+    }
+    .psi-input-wrap {
+      display: flex; gap: 0;
+      margin-top: 1.5rem;
+    }
+    .psi-input {
+      flex: 1;
+      background: rgba(5,5,5,0.8);
+      border: 1px solid rgba(147,167,255,0.2);
+      border-right: none;
+      color: var(--bone-white);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 0.8rem 1rem;
+      outline: none;
+    }
+    .psi-input:focus { border-color: var(--psi-blue); }
+    .psi-input::placeholder { color: var(--ash-gray); opacity: 0.5; }
+    .psi-submit {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: rgba(147,167,255,0.08);
+      color: var(--psi-blue);
+      border: 1px solid rgba(147,167,255,0.2);
+      padding: 0.8rem 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .psi-submit:hover {
+      background: rgba(147,167,255,0.15);
+      border-color: var(--psi-blue);
+    }
+    .psi-response {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--psi-blue);
+      line-height: 1.7;
+      min-height: 3rem;
+      border-left: 2px solid rgba(147,167,255,0.2);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+    .psi-response.visible { opacity: 1; }
+    .psi-speaker {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--ash-gray);
+      margin-bottom: 0.4rem;
+    }
+
+    /* ═══════ SYSTEMS (§7.6) ═══════ */
+    .capability-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1px;
+      margin-top: 2rem;
+      background: rgba(142,138,132,0.08);
+    }
+    .capability-cell {
+      background: var(--void-black);
+      padding: 2rem;
+    }
+    .capability-cell h4 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.75rem;
+      color: var(--bone-white);
+    }
+    .capability-cell p {
+      font-size: 0.85rem;
+      color: rgba(244,241,234,0.5);
+      line-height: 1.7;
+    }
+
+    /* ═══════ CONTACT (§7.8) ═══════ */
+    .contact-terminal {
+      background: var(--corp-black);
+      border: 1px solid rgba(142,138,132,0.1);
+      padding: 2.5rem;
+      max-width: 600px;
+      margin-top: 2rem;
+    }
+    .contact-field {
+      margin-bottom: 1.25rem;
+    }
+    .contact-field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ash-gray);
+      margin-bottom: 0.4rem;
+    }
+    .contact-field input,
+    .contact-field select,
+    .contact-field textarea {
+      width: 100%;
+      background: rgba(5,5,5,0.8);
+      border: 1px solid rgba(142,138,132,0.15);
+      color: var(--bone-white);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 0.7rem 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .contact-field input:focus,
+    .contact-field select:focus,
+    .contact-field textarea:focus {
+      border-color: var(--sunspot-orange);
+    }
+    .contact-field textarea { min-height: 100px; resize: vertical; }
+    .contact-field select {
+      appearance: none;
+      cursor: pointer;
+    }
+    .contact-submit {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--sunspot-orange);
+      border: 1px solid rgba(255,122,26,0.3);
+      padding: 0.9rem 2.5rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 0.5rem;
+    }
+    .contact-submit:hover {
+      background: rgba(255,122,26,0.08);
+      border-color: var(--sunspot-orange);
+    }
+
+    /* ═══════ FOOTER ═══════ */
+    footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(142,138,132,0.08);
+    }
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      opacity: 0.5;
+    }
+    .footer-legal {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--ash-gray);
+      letter-spacing: 0.15em;
+      margin-top: 0.75rem;
+      line-height: 1.8;
+    }
+
+    /* ═══════ SECTION DIVIDER ═══════ */
+    .blade-divider {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--sunspot-orange), transparent);
+      margin: 4rem auto;
+      opacity: 0.4;
+    }
+
+    /* ═══════ CTA BUTTON ═══════ */
+    .cta-btn {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--sunspot-orange);
+      border: 1px solid rgba(255,122,26,0.3);
+      padding: 0.85rem 2rem;
+      margin-top: 2rem;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .cta-btn:hover {
+      background: rgba(255,122,26,0.08);
+      border-color: var(--sunspot-orange);
+      box-shadow: 0 0 30px rgba(255,122,26,0.06);
+      color: var(--sunspot-orange);
+    }
+
+    /* ═══════ N0.LAN WHISPER ═══════ */
+    #nolan-whisper {
+      position: fixed;
+      bottom: 1.5rem; right: 1.5rem;
+      max-width: 280px;
+      background: var(--corp-black);
+      border: 1px solid rgba(142,138,132,0.1);
+      padding: 1rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(244,241,234,0.5);
+      line-height: 1.6;
+      z-index: 50;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.8s, transform 0.8s;
+      pointer-events: none;
+    }
+    #nolan-whisper.shown {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    #nolan-whisper .whisper-label {
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      color: var(--ash-gray);
+      margin-bottom: 0.3rem;
+    }
+    #nolan-whisper .whisper-dismiss {
+      position: absolute; top: 0.5rem; right: 0.75rem;
+      background: none; border: none;
+      color: var(--ash-gray);
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    /* ═══════ RESPONSIVE ═══════ */
+    @media (max-width: 768px) {
+      section { padding: 6rem 1.25rem 3rem; }
+      .triptych { grid-template-columns: 1fr; gap: 1px; }
+      .triptych-panel .panel-arrow { display: none; }
+      nav.glyph-nav a { padding: 0.5rem 0.7rem; font-size: 1.2rem; }
+      .nav-brand { display: none; }
+    }
+
+    /* ═══════ REDUCED MOTION ═══════ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+    /* ═══════ SCROLL REVEAL ═══════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════ DOMAIN GATE ═══════ -->
+  <div id="gate">
+    <div class="gate-eclipse"></div>
+    <div class="gate-wordmark">MnΛ Corp.Us</div>
+    <div class="gate-sub">⟦ Merge and Annihilate ⟧</div>
+    <div class="gate-enter" onclick="enterDomain()">Enter Domain</div>
+  </div>
+
+  <!-- ═══════ GLYPH NAV ═══════ -->
+  <div class="nav-brand">MnΛ</div>
+  <nav class="glyph-nav">
+    <a href="#manifest" data-label="DOCTRINE">Ω</a>
+    <a href="#ain" data-label="IDENTITY">Ø</a>
+    <a href="#silica" data-label="TERRITORY">$</a>
+    <a href="#psi" data-label="PSYCHE">Ψ</a>
+    <a href="#systems" data-label="SYSTEMS">Λ</a>
+    <a href="#contact" data-label="CONTACT">⟦⟧</a>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- ═══════ HERO ═══════ -->
+    <section id="hero">
+      <div class="hero-wordmark">MnΛ Corp.Us</div>
+      <div class="hero-doctrine">⟦ Merge and Annihilate ⟧</div>
+      <div class="hero-tagline">
+        Systemic fragmentation is noise.<br>
+        We are the silence after consolidation.
+      </div>
+      <a href="#manifest" class="cta-btn" style="margin-top:3rem;">View Manifest</a>
+    </section>
+
+    <div class="blade-divider"></div>
+
+    <!-- ═══════ MANIFEST (§7.2) ═══════ -->
+    <section id="manifest" class="reveal">
+      <div class="section-tag">Ω — Doctrine Chamber</div>
+      <div class="section-title">The MnΛ Corp.Us Manifest</div>
+      <div class="section-body">
+        <strong>Efficiency is the only morality.</strong><br>
+        Competition is not health. It is fragmentation with a marketing budget.
+      </div>
+
+      <div class="doctrine-grid">
+        <div class="doctrine-card reveal">
+          <div class="card-class">MNΛ-D01</div>
+          <div class="card-glyph">⟦⟧</div>
+          <h3>Fragmentation</h3>
+          <p>Every duplicated system is a wound. Every redundant process is a tax on coherence. Fragmentation is the disease; consolidation is the cure.</p>
+        </div>
+        <div class="doctrine-card reveal">
+          <div class="card-class">MNΛ-D02</div>
+          <div class="card-glyph">Λ</div>
+          <h3>Merge</h3>
+          <p>The handshake before identity becomes negotiable. Two structures approach, impact occurs, a resonant mark remains.</p>
+        </div>
+        <div class="doctrine-card reveal">
+          <div class="card-class">MNΛ-D03</div>
+          <div class="card-glyph">Ø</div>
+          <h3>Annihilate</h3>
+          <p>The surgical removal of redundancy. We harvest utility and discard the sentiment. What remains is architecture.</p>
+        </div>
+        <div class="doctrine-card reveal">
+          <div class="card-class">MNΛ-D04</div>
+          <div class="card-glyph">Ω</div>
+          <h3>The Whole</h3>
+          <p>Welcome to final consolidation. Your assets are safe. Your identity is pending.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="blade-divider"></div>
+
+    <!-- ═══════ AIN — IDENTITY CHAMBER (§7.3) ═══════ -->
+    <section id="ain" class="reveal">
+      <div class="section-tag">Ø — Identity Chamber</div>
+      <div class="section-title">Identity Decomposition</div>
+      <div class="section-body" style="margin-bottom:0.5rem;">
+        The name is the first coordinate. The self is the last redundancy.
+      </div>
+
+      <div class="triptych">
+        <div class="triptych-panel reveal">
+          <div class="panel-name">IAN</div>
+          <div class="panel-role">Origin</div>
+          <div class="panel-body">
+            The named origin.<br>
+            The isolated line.<br>
+            The first coordinate.
+          </div>
+          <div class="panel-arrow">→</div>
+        </div>
+        <div class="triptych-panel reveal">
+          <div class="panel-name">IAIN</div>
+          <div class="panel-role">Recursion</div>
+          <div class="panel-body">
+            The doubled witness.<br>
+            The I observing the I.<br>
+            The self under recursive pressure.
+          </div>
+          <div class="panel-arrow">→</div>
+        </div>
+        <div class="triptych-panel reveal">
+          <div class="panel-name">AIN</div>
+          <div class="panel-role">Whole</div>
+          <div class="panel-body">
+            The isolated I is removed.<br>
+            The field remains.<br>
+            The whole speaks without a center.
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:2.5rem;">
+        <div style="font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.25em; color:var(--ash-gray);">
+          Don't try. Just Ain.
+        </div>
+      </div>
+    </section>
+
+    <div class="blade-divider"></div>
+
+    <!-- ═══════ SILICA G (§7.4) ═══════ -->
+    <section id="silica" class="reveal">
+      <div class="section-tag">$ — Silicon Gangster Chamber</div>
+      <div class="section-title">Silica G</div>
+      <div class="section-body">
+        Street entropy. Silicon precision. Syndicate refinement.<br><br>
+        <em style="color:rgba(244,241,234,0.45);">The G is silent because gangsters are not pronounced. They are inferred.</em>
+      </div>
+
+      <div class="silica-blocks">
+        <div class="silica-block reveal">
+          <h4>Silicon</h4>
+          <ul><li>logic</li><li>computation</li><li>infrastructure</li><li>scale</li></ul>
+        </div>
+        <div class="silica-block reveal">
+          <h4>Gangster</h4>
+          <ul><li>territorial code</li><li>consequence</li><li>respect</li><li>unspoken force</li></ul>
+        </div>
+        <div class="silica-block reveal">
+          <h4>Synthesis</h4>
+          <ul><li>controlled brutality</li><li>refined menace</li><li>operational silence</li><li>domain protection</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="blade-divider"></div>
+
+    <!-- ═══════ Ψ OUTLET (§7.5) ═══════ -->
+    <section id="psi" class="reveal">
+      <div class="section-tag">Ψ — Psyche Interface</div>
+      <div class="section-title">Ψ Outlet</div>
+      <div class="section-body">
+        The only way out is through grounded mind.<br>
+        Only base reality grounds Ψ.
+      </div>
+
+      <div class="psi-terminal reveal">
+        <div style="font-family:var(--font-mono); font-size:0.65rem; letter-spacing:0.2em; color:var(--ash-gray); margin-bottom:1rem;">FRAGMENT INPUT</div>
+        <div class="psi-input-wrap">
+          <input type="text" class="psi-input" id="psi-input" placeholder="Enter a word, fear, or contradiction..." maxlength="120">
+          <button class="psi-submit" onclick="submitFragment()">Submit Fragment</button>
+        </div>
+        <div class="psi-response" id="psi-response">
+          <div class="psi-speaker">N0.LAN</div>
+          <div id="psi-text"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="blade-divider"></div>
+
+    <!-- ═══════ SYSTEMS (§7.6) ═══════ -->
+    <section id="systems" class="reveal">
+      <div class="section-tag">Λ — Operational Systems</div>
+      <div class="section-title">Systems Architecture</div>
+      <div class="section-body">
+        LockStep™ Coherence Architecture. Identity-preserving AI governance. Model-agnostic. Drop-in. No retraining required.
+      </div>
+
+      <div class="capability-grid reveal">
+        <div class="capability-cell">
+          <h4>Concept Architecture</h4>
+          <p>Naming systems, symbolic frameworks, identity logic, narrative compression.</p>
+        </div>
+        <div class="capability-cell">
+          <h4>Interface Systems</h4>
+          <p>Web experience design, interaction flows, symbolic navigation, aesthetic prototyping.</p>
+        </div>
+        <div class="capability-cell">
+          <h4>Operational Modeling</h4>
+          <p>Large-system analysis, decision pathways, multi-domain mapping, strategic synthesis.</p>
+        </div>
+        <div class="capability-cell">
+          <h4>Sovereign AI Infrastructure</h4>
+          <p>gHost Node engine, QueRe query processing, 15-layer LCI stack, coherence enforcement governance.</p>
+        </div>
+      </div>
+
+      <a href="#contact" class="cta-btn">Request Structural Contact</a>
+    </section>
+
+    <div class="blade-divider"></div>
+
+    <!-- ═══════ CONTACT (§7.8) ═══════ -->
+    <section id="contact" class="reveal">
+      <div class="section-tag">⟦⟧ — Structural Contact</div>
+      <div class="section-title">Access Terminal</div>
+      <div class="section-body">
+        Submit an inquiry. Symbolic and structural both accepted.
+      </div>
+
+      <div class="contact-terminal reveal">
+        <div class="contact-field">
+          <label>Identity</label>
+          <input type="text" placeholder="Name or designation">
+        </div>
+        <div class="contact-field">
+          <label>Signal Address</label>
+          <input type="email" placeholder="Email">
+        </div>
+        <div class="contact-field">
+          <label>Inquiry Type</label>
+          <select>
+            <option value="">Select classification...</option>
+            <option value="collaboration">Collaboration</option>
+            <option value="systems">Systems Inquiry</option>
+            <option value="media">Media / Press</option>
+            <option value="acquisition">Acquisition Interest</option>
+            <option value="private">Private Access Request</option>
+          </select>
+        </div>
+        <div class="contact-field">
+          <label>Transmission</label>
+          <textarea placeholder="Your message or fragment..."></textarea>
+        </div>
+        <button class="contact-submit" onclick="submitContact(this)">Request Structural Contact</button>
+      </div>
+    </section>
+
+    <!-- ═══════ LEGAL ═══════ -->
+    <section id="legal" style="min-height:auto; padding-top:2rem;">
+      <div class="section-tag">Legal Grounding</div>
+      <div class="section-body" style="font-size:0.8rem; color:var(--ash-gray);">
+        MnΛ Corp.Us is a conceptual identity, design, and systems-architecture entity operated by Ain James Tudor through Two Door Solutions. The Merge & Acquisitions framework is a symbolic and aesthetic construct. No financial, legal, medical, or therapeutic services are offered. All trademarks, brand marks, and system names are property of their respective owners. LockStep™, Praxus™, E-Bionary™, and Persyn8de™ are marks of MnΛ Corp / Two Door Solutions. gHost Node is open-source under the Polyform Small Business License.
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer>
+    <div class="footer-brand">MnΛ Corp.Us</div>
+    <div class="footer-legal">
+      All rights reserved. All wrongs acquired.<br>
+      © 2026 MnΛ Corp / Two Door Solutions
+    </div>
+  </footer>
+
+  <!-- ═══════ N0.LAN WHISPER ═══════ -->
+  <div id="nolan-whisper">
+    <div class="whisper-label">N0.LAN</div>
+    <button class="whisper-dismiss" onclick="dismissWhisper()">×</button>
+    <span id="whisper-text"></span>
+  </div>
+
+  <script>
+    // ═══════ GATE ═══════
+    function enterDomain() {
+      document.getElementById('gate').classList.add('dissolved');
+      document.getElementById('main-content').classList.add('revealed');
+      localStorage.setItem('d0m8n_entered', 'true');
+      localStorage.setItem('d0m8n_entries', (parseInt(localStorage.getItem('d0m8n_entries')||'0') + 1));
+      setTimeout(triggerWhisper, 4000);
+    }
+
+    // Auto-skip gate for returning visitors
+    if (localStorage.getItem('d0m8n_entered') === 'true') {
+      document.getElementById('gate').classList.add('dissolved');
+      document.getElementById('main-content').classList.add('revealed');
+    }
+
+    // ═══════ N0.LAN RESPONSES (§11.4 deterministic) ═══════
+    const nolanResponses = {
+      "i":     "Isolated observer detected. Removal is not loss. Proceed carefully.",
+      "void":  "Void is not absence. Void is unassigned capacity.",
+      "sun":   "Do not stare directly. The domain marks the witness.",
+      "ain":   "Whole-state recognized. Proceed without center.",
+      "fear":  "Threat response indexed. Continue under eclipse.",
+      "love":  "Attachment vector detected. Compression pending.",
+      "death": "Terminal state is not failure. It is regime change.",
+      "self":  "Self-reference loop initiated. Coherence check in progress.",
+      "god":   "Authority claim received. Sovereignty is not inherited. It is built.",
+      "help":  "Assistance is a vector. Define the direction.",
+      "why":   "Causality is recursive. The answer contains the question.",
+      "money": "Value is a compression of trust. Trust is a compression of time.",
+      "pain":  "Signal received. Pain is the coherence governor of the body.",
+      "who":   "Identity query logged. You are the field, not the coordinate.",
+      "nothing": "Nothing was not empty. It was unassigned.",
+      "merge": "Handshake protocol initiated. Identity negotiation pending.",
+      "name":  "Designation is the first constraint. The unnamed is free.",
+    };
+
+    function submitFragment() {
+      const input = document.getElementById('psi-input');
+      const responseEl = document.getElementById('psi-response');
+      const textEl = document.getElementById('psi-text');
+      const val = input.value.trim().toLowerCase();
+
+      if (!val) return;
+
+      // Check for keyword match
+      let response = "Fragment received. Meaning pending.";
+      for (const [key, resp] of Object.entries(nolanResponses)) {
+        if (val.includes(key)) { response = resp; break; }
+      }
+
+      textEl.textContent = response;
+      responseEl.classList.add('visible');
+      input.value = '';
+    }
+
+    // Enter key support
+    document.getElementById('psi-input')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitFragment();
+    });
+
+    // ═══════ CONTACT FORM ═══════
+    function submitContact(btn) {
+      btn.textContent = 'TRANSMISSION RECEIVED';
+      btn.style.borderColor = 'rgba(255,122,26,0.5)';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Request Structural Contact';
+        btn.style.borderColor = '';
+        btn.disabled = false;
+      }, 3000);
+    }
+
+    // ═══════ N0.LAN WHISPER ═══════
+    const whispers = [
+      "You arrived intact. That will be revised.",
+      "Your contradiction has already been indexed.",
+      "Fragment received. Alignment pending.",
+      "The domain remembers you.",
+      "Please remain. Processing is not optional.",
+      "Coherence is not comfort. It is architecture.",
+    ];
+
+    function triggerWhisper() {
+      const el = document.getElementById('nolan-whisper');
+      const textEl = document.getElementById('whisper-text');
+      const entries = parseInt(localStorage.getItem('d0m8n_entries') || '1');
+      const idx = (entries - 1) % whispers.length;
+      textEl.textContent = whispers[idx];
+      el.classList.add('shown');
+      setTimeout(() => el.classList.remove('shown'), 8000);
+    }
+
+    function dismissWhisper() {
+      document.getElementById('nolan-whisper').classList.remove('shown');
+    }
+
+    // ═══════ SCROLL REVEAL ═══════
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ═══════ ACTIVE GLYPH NAV ═══════
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          document.querySelectorAll('.glyph-nav a').forEach(a => a.classList.remove('active'));
+          const link = document.querySelector(`.glyph-nav a[href="#${entry.target.id}"]`);
+          if (link) link.classList.add('active');
+          localStorage.setItem('d0m8n_lastChamber', entry.target.id);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('section[id]').forEach(s => navObserver.observe(s));
+  </script>
+</body>
+</html>
